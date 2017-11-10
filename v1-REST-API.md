@@ -129,7 +129,7 @@ BFX.lends('BTCUSD', (err, data) => {
 })
 ```
 
-## BFX.get_symbols(pair, cb)
+## BFX.get_symbols(cb)
 
 | Param | Type | Description
 | --- | --- | --- |
@@ -144,7 +144,7 @@ BFX.get_symbols((err, data) => {
 })
 ```
 
-## BFX.symbols_details(pair, cb)
+## BFX.symbols_details(cb)
 
 | Param | Type | Description
 | --- | --- | --- |
