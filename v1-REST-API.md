@@ -138,13 +138,13 @@ BFX.lends('BTCUSD', (err, data) => {
 Example:
 ```js
 const bfxRest = const bfxRest = new BFX(apiKey, apiSecretKey, opts).rest
-BFX.symbols((err, data) => {
+BFX.get_symbols((err, data) => {
   if (err) console.log(err)
   console.log('Symbols:', data)
 })
 ```
 
-## BFX.symbolsdetails(pair, cb)
+## BFX.symbols_details(pair, cb)
 
 | Param | Type | Description
 | --- | --- | --- |
@@ -153,7 +153,7 @@ BFX.symbols((err, data) => {
 Example:
 ```js
 const bfxRest = const bfxRest = new BFX(apiKey, apiSecretKey, opts).rest
-BFX.symbolsdetails((err, data) => {
+BFX.symbols_details((err, data) => {
   if (err) console.log(err)
   console.log('Symbols Details:', data)
 })
