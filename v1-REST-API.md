@@ -47,7 +47,7 @@ BFX.ticker('BTCUSD', (err, data) => {
 })
 ```
 
-## BFX.ticker(pair, cb)
+## BFX.stats(pair, cb)
 
 | Param | Type | Description
 | --- | --- | --- |
@@ -57,9 +57,9 @@ BFX.ticker('BTCUSD', (err, data) => {
 Example:
 ```js
 const bfxRest = const bfxRest = new BFX(apiKey, apiSecretKey, opts).rest
-BFX.ticker('BTCUSD', (err, data) => {
+BFX.stats('BTCUSD', (err, data) => {
   if (err) console.log(err)
-  console.log('Ticker:', data)
+  console.log('Stats:', data)
 })
 ```
 
@@ -74,10 +74,58 @@ BFX.ticker('BTCUSD', (err, data) => {
 Example:
 ```js
 const bfxRest = const bfxRest = new BFX(apiKey, apiSecretKey, opts).rest
-const options = {'limit_asks': 2, 'limit_bids': 2}
-BFX.fundingbook('BTCUSD', (err, data) => {
+const options = {'limit_asks': 30, 'limit_bids': 30}
+BFX.fundingbook('BTCUSD', options, (err, data) => {
   if (err) console.log(err)
-  console.log('Ticker:', data)
+  console.log('Funding Book:', data)
+})
+```
+
+## BFX.orderbook(pair, cb)
+
+| Param | Type | Description
+| --- | --- | --- |
+| pair | <code>string</code> | BTCUSD, ETHUSD, LTCUSD
+| cb | <code>function</code> | callback with error, result as params
+
+Example:
+```js
+const bfxRest = const bfxRest = new BFX(apiKey, apiSecretKey, opts).rest
+BFX.orderbook('BTCUSD', (err, data) => {
+  if (err) console.log(err)
+  console.log('Orderbook:', data)
+})
+```
+
+## BFX.trades(pair, cb)
+
+| Param | Type | Description
+| --- | --- | --- |
+| pair | <code>string</code> | USD, GBP, JPY
+| cb | <code>function</code> | callback with error, result as params
+
+Example:
+```js
+const bfxRest = const bfxRest = new BFX(apiKey, apiSecretKey, opts).rest
+BFX.trades('USD', (err, data) => {
+  if (err) console.log(err)
+  console.log('Trades:', data)
+})
+```
+
+## BFX.lends(pair, cb)
+
+| Param | Type | Description
+| --- | --- | --- |
+| pair | <code>string</code> | BTCUSD, ETHUSD, LTCUSD
+| cb | <code>function</code> | callback with error, result as params
+
+Example:
+```js
+const bfxRest = const bfxRest = new BFX(apiKey, apiSecretKey, opts).rest
+BFX.lends('BTCUSD', (err, data) => {
+  if (err) console.log(err)
+  console.log('Lends:', data)
 })
 ```
 
