@@ -219,4 +219,8 @@ bfxRest.margin_infos((err, res) => {
 })
 ```
 
+## BFX.wallet_infos(cb)
+
+**NEED TO TEST ON PRODUCTION**
+
 Actively working...
