@@ -75,7 +75,7 @@ Example:
 ```js
 const bfxRest = const bfxRest = new BFX(apiKey, apiSecretKey, opts).rest
 const options = {'limit_asks': 30, 'limit_bids': 30}
-BFX.fundingbook('BTCUSD', options, (err, data) => {
+BFX.fundingbook('USD', options, (err, data) => {
   if (err) console.log(err)
   console.log('Funding Book:', data)
 })
@@ -97,11 +97,11 @@ BFX.orderbook('BTCUSD', (err, data) => {
 })
 ```
 
-## BFX.trades(pair, cb)
+## BFX.trades(currency, cb)
 
 | Param | Type | Description
 | --- | --- | --- |
-| pair | <code>string</code> | USD, GBP, JPY
+| currency | <code>string</code> | USD, GBP, JPY
 | cb | <code>function</code> | callback with error, result as params
 
 Example:
