@@ -129,4 +129,34 @@ BFX.lends('BTCUSD', (err, data) => {
 })
 ```
 
+## BFX.symbols(pair, cb)
+
+| Param | Type | Description
+| --- | --- | --- |
+| cb | <code>function</code> | callback with error, result as params
+
+Example:
+```js
+const bfxRest = const bfxRest = new BFX(apiKey, apiSecretKey, opts).rest
+BFX.symbols((err, data) => {
+  if (err) console.log(err)
+  console.log('Symbols:', data)
+})
+```
+
+## BFX.symbolsdetails(pair, cb)
+
+| Param | Type | Description
+| --- | --- | --- |
+| cb | <code>function</code> | callback with error, result as params
+
+Example:
+```js
+const bfxRest = const bfxRest = new BFX(apiKey, apiSecretKey, opts).rest
+BFX.symbolsdetails((err, data) => {
+  if (err) console.log(err)
+  console.log('Symbols Details:', data)
+})
+```
+
 Actively working...
