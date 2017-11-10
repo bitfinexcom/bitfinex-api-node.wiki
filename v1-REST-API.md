@@ -40,8 +40,8 @@ const opts = {
 
 Example:
 ```js
-const bfxRest = const bfxRest = new BFX(apiKey, apiSecretKey, opts).rest
-BFX.ticker('BTCUSD', (err, data) => {
+const bfxRest = new BFX(apiKey, apiSecretKey, opts).rest
+bfxRest.ticker('BTCUSD', (err, data) => {
   if (err) console.log(err)
   console.log('Ticker:', data)
 })
@@ -56,8 +56,8 @@ BFX.ticker('BTCUSD', (err, data) => {
 
 Example:
 ```js
-const bfxRest = const bfxRest = new BFX(apiKey, apiSecretKey, opts).rest
-BFX.stats('BTCUSD', (err, data) => {
+const bfxRest = new BFX(apiKey, apiSecretKey, opts).rest
+bfxRest.stats('BTCUSD', (err, data) => {
   if (err) console.log(err)
   console.log('Stats:', data)
 })
@@ -73,9 +73,9 @@ BFX.stats('BTCUSD', (err, data) => {
 
 Example:
 ```js
-const bfxRest = const bfxRest = new BFX(apiKey, apiSecretKey, opts).rest
+const bfxRest = new BFX(apiKey, apiSecretKey, opts).rest
 const options = {'limit_asks': 30, 'limit_bids': 30}
-BFX.fundingbook('USD', options, (err, data) => {
+bfxRest.fundingbook('USD', options, (err, data) => {
   if (err) console.log(err)
   console.log('Funding Book:', data)
 })
@@ -90,8 +90,8 @@ BFX.fundingbook('USD', options, (err, data) => {
 
 Example:
 ```js
-const bfxRest = const bfxRest = new BFX(apiKey, apiSecretKey, opts).rest
-BFX.orderbook('BTCUSD', (err, data) => {
+const bfxRest = new BFX(apiKey, apiSecretKey, opts).rest
+bfxRest.orderbook('BTCUSD', (err, data) => {
   if (err) console.log(err)
   console.log('Orderbook:', data)
 })
@@ -106,8 +106,8 @@ BFX.orderbook('BTCUSD', (err, data) => {
 
 Example:
 ```js
-const bfxRest = const bfxRest = new BFX(apiKey, apiSecretKey, opts).rest
-BFX.trades('USD', (err, data) => {
+const bfxRest = new BFX(apiKey, apiSecretKey, opts).rest
+bfxRest.trades('USD', (err, data) => {
   if (err) console.log(err)
   console.log('Trades:', data)
 })
@@ -122,8 +122,8 @@ BFX.trades('USD', (err, data) => {
 
 Example:
 ```js
-const bfxRest = const bfxRest = new BFX(apiKey, apiSecretKey, opts).rest
-BFX.lends('BTCUSD', (err, data) => {
+const bfxRest = new BFX(apiKey, apiSecretKey, opts).rest
+bfxRest.lends('BTCUSD', (err, data) => {
   if (err) console.log(err)
   console.log('Lends:', data)
 })
@@ -137,8 +137,8 @@ BFX.lends('BTCUSD', (err, data) => {
 
 Example:
 ```js
-const bfxRest = const bfxRest = new BFX(apiKey, apiSecretKey, opts).rest
-BFX.get_symbols((err, data) => {
+const bfxRest = new BFX(apiKey, apiSecretKey, opts).rest
+bfxRest.get_symbols((err, data) => {
   if (err) console.log(err)
   console.log('Symbols:', data)
 })
@@ -152,10 +152,66 @@ BFX.get_symbols((err, data) => {
 
 Example:
 ```js
-const bfxRest = const bfxRest = new BFX(apiKey, apiSecretKey, opts).rest
-BFX.symbols_details((err, data) => {
+const bfxRest = new BFX(apiKey, apiSecretKey, opts).rest
+bfxRest.symbols_details((err, data) => {
   if (err) console.log(err)
   console.log('Symbols Details:', data)
+})
+```
+
+## BFX.account_infos(cb)
+
+| Param | Type | Description
+| --- | --- | --- |
+| cb | <code>function</code> | callback with error, result as params
+
+Example:
+```js
+const bfxRest = new BFX(apiKey, apiSecretKey, opts).rest
+bfxRest.account_infos((err, data) => {
+  if (err) console.log(err)
+  console.log('Symbols Details:', data)
+})
+```
+
+## BFX.account_fees
+**NOT IMPLEMENTED**
+
+## BFX.summary
+**NOT IMPLEMENTED**
+
+## BFX.new_deposit(currency, method, wallet, cb)
+
+** DOC DISCREPENCY ** will look into this! currency should not be there
+
+| Param | Type | Description
+| --- | --- | --- |
+| currency | <code>string</code> | BTC
+| method | <code>string</code> | bitcoin, litecoin, ethereum, ...
+| wallet | <code>string</code> | trading, exchange, deposit, ...
+| cb | <code>function</code> | callback with error, result as params
+
+Example:
+```js
+const bfxRest = new BFX(apiKey, apiSecretKey, opts).rest
+bfxRest.new_deposit('BTC', 'deposit', 'exchange', (err, data) => {
+  if (err) console.log(err)
+  console.log('Symbols Details:', data)
+})
+```
+
+## BFX.key_permissions
+**NOT IMPLEMENTED**
+
+## BFX.margin_infos
+
+```js
+// or use bitfinex-api-node
+const BFX = require('bitfinex-api-node')
+const bfxRest = new BFX(apiKey, apiSecretKey, {version: 1}).rest
+bfxRest.margin_infos((err, res) => {
+  if (err) console.log(err)
+  console.log(result)
 })
 ```
 
