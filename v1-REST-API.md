@@ -219,7 +219,7 @@ bfxRest.margin_infos((err, res) => {
 })
 ```
 
-## BFX.wallet_infos(cb)
+## BFX.wallet_balances(cb)
 
 **NEED TO TEST ON PRODUCTION**
 
