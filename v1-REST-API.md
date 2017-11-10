@@ -203,7 +203,11 @@ bfxRest.new_deposit('BTC', 'deposit', 'exchange', (err, data) => {
 ## BFX.key_permissions
 **NOT IMPLEMENTED**
 
-## BFX.margin_infos
+## BFX.margin_infos(cb)
+
+| Param | Type | Description
+| --- | --- | --- |
+| cb | <code>function</code> | callback with error, result as params
 
 ```js
 // or use bitfinex-api-node
