@@ -239,4 +239,48 @@ bfxRest.wallet_balances((err, res) => {
 })
 ```
 
+## BFX.transfer(amount, currency, walletfrom, walletto, cb)
+
+**NEED TO TEST ON PRODUCTION**
+
+| Param | Type | Description
+| --- | --- | --- |
+| amount | <code>decimal string</code> | '1.0', '26'...
+| currency | <code>string</code> | BTC, USD ...
+| walletfrom | <code>string</code> | exchange, trading, deposit
+| walletto | <code>string</code> | exchange, trading, deposit
+| cb | <code>function</code> | callback with error, result as params
+
+Example:
+```js
+// or use bitfinex-api-node
+const BFX = require('bitfinex-api-node')
+const bfxRest = new BFX(apiKey, apiSecretKey, {version: 1}).rest
+bfxRest.transfer((err, res) => {
+  if (err) console.log(err)
+  console.log(result)
+})
+```
+
+## BFX.withdraw(withdraw_type, walletselected, amount, address, cb)
+
+| Param | Type | Description
+| --- | --- | --- |
+| withdraw_type | <code>string</code> | 'bitcoin', 'ethereum', ...
+| walletselected | <code>string</code> | 'exchange', 'trading', 'desposit'
+| amount | <code>decimal string</code> | '1000.1'
+| walletto | <code>string</code> | '1DKwqRhDmVyHJDL4FUYpDmQMYA3Rsxtvur'
+| cb | <code>function</code> | callback with error, result as params
+
+Example:
+```js
+// or use bitfinex-api-node
+const BFX = require('bitfinex-api-node')
+const bfxRest = new BFX(apiKey, apiSecretKey, {version: 1}).rest
+bfxRest.withdraw(withdraw_type, walletselected, amount, address, (err, res) => {
+  if (err) console.log(err)
+  console.log(result)
+})
+```
+
 Actively working...
