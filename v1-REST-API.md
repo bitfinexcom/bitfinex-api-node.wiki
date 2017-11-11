@@ -306,7 +306,50 @@ bfxRest.new_order('BTCUSD', '1.269', '1000', 'bitfinex', 'sell', 'exchange marke
 })
 ```
 
+## BFX.new_order(orders, postOnly, cb)
 
+| Param | Type | Description
+| --- | --- | --- |
+| orders | <code>array</code> | An array of orders. Use BFX.new_order to see order params
+| cb | <code>function</code> | callback with error, result as params
+
+Example:
+```js
+const BFX = require('bitfinex-api-node')
+const bfxRest = new BFX(apiKey, apiSecretKey, {version: 1}).rest
+
+const orderOne = {
+  symbol: 'BTCUSD',
+  amount: '0.011',
+  price: '1000',
+  exchange: 'bitfinex',
+  side: 'buy',
+  type: 'exchange market'
+}
+
+const orderTwo = {
+  symbol: 'BTCUSD',
+  amount: '0.022',
+  price: '1000',
+  exchange: 'bitfinex',
+  side: 'buy',
+  type: 'exchange market'
+}
+const orderThree = {
+  symbol: 'BTCUSD',
+  amount: '0.033',
+  price: '1000',
+  exchange: 'bitfinex',
+  side: 'buy',
+  type: 'exchange market'
+}
+const orders = [orderOne, orderTwo, orderThree]
+
+bfxRest.multiple_new_orders(orders, (err, res) => {
+  if (err) console.log(err)
+  console.log(result)
+})
+```
 
 
 Actively working...
