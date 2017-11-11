@@ -274,7 +274,6 @@ bfxRest.transfer((err, res) => {
 
 Example:
 ```js
-// or use bitfinex-api-node
 const BFX = require('bitfinex-api-node')
 const bfxRest = new BFX(apiKey, apiSecretKey, {version: 1}).rest
 bfxRest.withdraw(withdraw_type, walletselected, amount, address, (err, res) => {
