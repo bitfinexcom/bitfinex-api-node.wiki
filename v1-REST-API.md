@@ -282,4 +282,31 @@ bfxRest.withdraw(withdraw_type, walletselected, amount, address, (err, res) => {
 })
 ```
 
+## BFX.new_order(symbol, amount, price, exchange, side, type, is_hidden, postOnly, cb)
+
+| Param | Type | Description
+| --- | --- | --- |
+| symbol | <code>string</code> | 'BTCUSD', 'LTCUSD', ...
+| amount | <code>decimal string</code> | '1.0'
+| price | <code>decimal string</code> | '1000.1'
+| exchange | <code>string</code> | 'bitfinex'
+| side | <code>string</code> | 'buy' or 'sell'
+| type | <code>string</code> | 'market', 'limit', 'stop', 'trailing-stop', 'fill-or-kill', 'exchange market', 'exchange stop', 'exchange trailing-stop'
+| is_hidden | <code>boolean</code> | true or false. is optional
+| postOnly | <code>boolean</code> | true or false. is optional
+| cb | <code>function</code> | callback with error, result as params
+
+Example:
+```js
+const BFX = require('bitfinex-api-node')
+const bfxRest = new BFX(apiKey, apiSecretKey, {version: 1}).rest
+bfxRest.new_order('BTCUSD', '1.269', '1000', 'bitfinex', 'sell', 'exchange market', (err, res) => {
+  if (err) console.log(err)
+  console.log(result)
+})
+```
+
+
+
+
 Actively working...
