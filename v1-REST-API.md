@@ -306,7 +306,7 @@ bfxRest.new_order('BTCUSD', '1.269', '1000', 'bitfinex', 'sell', 'exchange marke
 })
 ```
 
-## BFX.new_order(orders, postOnly, cb)
+## BFX.multiple_new_orders(orders, cb)
 
 | Param | Type | Description
 | --- | --- | --- |
@@ -348,6 +348,20 @@ const orders = [orderOne, orderTwo, orderThree]
 bfxRest.multiple_new_orders(orders, (err, res) => {
   if (err) console.log(err)
   console.log(result)
+})
+```
+
+## BFX.cancel_order(id, cb)
+
+| Param | Type | Description
+| --- | --- | --- |
+| id | <code>integer</code> | Order ID
+| cb | <code>function</code> | callback with error, result as params
+
+```js
+bfxRest.cancel_order(order.id, (err, res) => {
+  if (err) console.log(err)
+  console.log(res)
 })
 ```
 
