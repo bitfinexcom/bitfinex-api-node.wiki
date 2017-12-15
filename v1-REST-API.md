@@ -364,6 +364,3 @@ bfxRest.cancel_order(order.id, (err, res) => {
   console.log(res)
 })
 ```
-
-
-Actively working...
